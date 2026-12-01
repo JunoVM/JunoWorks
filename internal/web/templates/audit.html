@@ -1,0 +1,11 @@
+<!-- Copyright 2026, Dario Casalinuovo. All rights reserved. -->
+{{define "content"}}
+<div class="mb-3 btn-list">
+<a class="btn btn-sm" href="/audit">All</a> <a class="btn btn-sm" href="/audit?kind=policy_denied">Policy denied</a> <a class="btn btn-sm" href="/audit?kind=policy_allowed">Policy allowed</a> <a class="btn btn-sm" href="/audit?kind=approval">Approvals</a> <a class="btn btn-sm" href="/audit?kind=cancel">Cancels</a>
+</div>
+<div class="card"><div class="table-responsive"><table class="table table-vcenter card-table">
+<thead><tr><th>Time</th><th>Kind</th><th>Who</th><th>Run</th><th>Step</th><th>Detail</th></tr></thead>
+{{range .Data.Entries}}<tr class="k-{{.Kind}}"><td>{{ts .Time}}</td><td><span class="badge bg-{{auditTone .Kind}}-lt">{{.Kind}}</span></td><td>{{.Actor}}</td><td>{{if .Run}}<a href="/runs/{{.Run}}">{{.Run}}</a>{{end}}</td><td>{{.Step}}</td><td>{{.Detail}}</td></tr>
+{{else}}<tr><td colspan="6" class="text-secondary">Nothing recorded.</td></tr>{{end}}
+</table></div></div>
+{{end}}

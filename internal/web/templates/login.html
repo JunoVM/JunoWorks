@@ -1,0 +1,10 @@
+<!-- Copyright 2026, Dario Casalinuovo. All rights reserved. -->
+{{define "content"}}
+<div class="card card-md"><div class="card-body">
+<h2 class="h2 text-center mb-4">Log in</h2>
+<p class="text-secondary">Paste the local token printed by <code>junoworks serve</code>, or run <code>junoworks token</code>.</p>
+<form method="post" action="/login">
+<div class="mb-3"><label class="form-label" for="token">Token</label><input class="form-control" id="token" type="password" name="token" autocomplete="off" autofocus required></div>
+<button class="btn btn-primary w-100">Log in</button>
+</form></div></div>
+{{end}}

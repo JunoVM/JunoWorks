@@ -1,0 +1,15 @@
+<!-- Copyright 2026, Dario Casalinuovo. All rights reserved. -->
+{{define "content"}}
+<div class="row row-cards mb-3">
+{{range .Data.Projects}}<div class="col-md-6 col-lg-4"><div class="card"><div class="card-body">
+<h3 class="card-title"><svg class="icon"><use href="#i-folder"/></svg> <a href="/projects/{{.Name}}">{{.Name}}</a></h3>
+<div class="text-secondary text-break">{{.Workspace}}</div>
+{{if .Policy}}<div class="mt-2"><span class="text-secondary">Policy:</span> {{.Policy}}</div>{{end}}
+{{if .Secrets}}<div class="mt-1"><span class="text-secondary">Secrets:</span> {{join .Secrets}}</div>{{end}}
+</div></div></div>
+{{else}}<div class="col-12"><div class="empty"><p class="empty-title">No projects yet</p></div></div>{{end}}
+</div>
+<div class="card"><div class="card-header"><h3 class="card-title">New project</h3></div><div class="card-body">
+{{template "projectform" .Data.Form}}
+</div></div>
+{{end}}

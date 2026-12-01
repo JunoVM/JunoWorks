@@ -1,0 +1,15 @@
+<!-- Copyright 2026, Dario Casalinuovo. All rights reserved. -->
+{{define "content"}}
+{{if .Data.Token}}<div class="alert alert-warning">New token for <strong>{{.Data.TokenUser}}</strong> (shown once): <code>{{.Data.Token}}</code></div>{{end}}
+<div class="card"><div class="table-responsive"><table class="table table-vcenter card-table">
+<thead><tr><th>User</th><th>Display name</th><th>Role</th><th>State</th><th></th></tr></thead>
+{{range .Data.Rows}}<tr><td>{{.Name}}</td>
+{{if .Owner}}<td>{{.Display}}</td><td><span class="badge bg-blue-lt">{{.Role}}</span></td><td>owner</td><td></td>
+{{else}}<td><form method="post" action="/users/{{.Name}}/rename" class="d-flex gap-2"><input type="hidden" name="csrf" value="{{$.CSRF}}"><input class="form-control form-control-sm" name="display" value="{{.Display}}" maxlength="64" aria-label="Display name"><button class="btn btn-sm">Rename</button></form></td>
+<td><span class="badge bg-blue-lt">{{.Role}}</span></td>
+<td>{{if .Disabled}}<span class="badge bg-red-lt">disabled</span>{{else}}active{{end}}</td>
+<td><div class="btn-list">
+<form method="post" action="/users/{{.Name}}/{{if .Disabled}}enable{{else}}disable{{end}}" class="d-inline"><input type="hidden" name="csrf" value="{{$.CSRF}}"><button class="btn btn-sm">{{if .Disabled}}Enable{{else}}Disable{{end}}</button></form>
+<form method="post" action="/users/{{.Name}}/reset" class="d-inline" data-confirm="Reset the token of {{.Name}}? The old token stops working."><input type="hidden" name="csrf" value="{{$.CSRF}}"><button class="btn btn-sm btn-outline-danger">Reset token</button></form>
+</div></td>{{end}}</tr>{{end}}
+</table></div></div>{{end}}

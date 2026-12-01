@@ -1,0 +1,49 @@
+<!-- Copyright 2026, Dario Casalinuovo. All rights reserved. -->
+{{define "projectform"}}
+<form method="post" action="{{.Action}}">
+<input type="hidden" name="csrf" value="{{.CSRF}}">
+{{if .New}}<div class="mb-3"><label class="form-label required" for="f-name">Name</label>
+<input class="form-control" id="f-name" name="name" value="{{.P.Name}}" required pattern="[A-Za-z0-9][A-Za-z0-9._\-]{0,47}" title="letters, digits, . _ - only; no spaces; up to 48">
+<div class="form-hint">Letters, digits, . _ - ; no spaces, e.g. <code>test-run</code>.</div></div>{{end}}
+<div class="mb-3"><label class="form-label{{if not .New}} required{{end}}" for="f-ws">Workspace directory</label>
+<input class="form-control" id="f-ws" name="workspace" value="{{.P.Workspace}}" {{if not .New}}required{{end}} placeholder="/path/to/your/code">
+<div class="form-hint">The code the agent and cells work on.{{if .New}} Leave empty to create ~/junoworks/NAME.{{end}}</div></div>
+<div class="mb-3"><label class="form-label" for="f-policy">Juno policy file</label>
+<input class="form-control" id="f-policy" name="policy" value="{{.P.Policy}}">
+<div class="form-hint">Optional. Limits what cells may do.</div></div>
+<div class="mb-3"><label class="form-label" for="f-secrets">Secret names</label>
+<input class="form-control" id="f-secrets" name="secrets" value="{{join .P.Secrets}}">
+<div class="form-hint">Optional. Names only, never values; comma separated.</div></div>
+<div class="mb-3"><label class="form-label" for="f-options">Default juno options</label>
+<textarea class="form-control" id="f-options" name="options" rows="3">{{lines .P.Options}}</textarea>
+<div class="form-hint">Optional. One per line, e.g. <code>--mem 512M</code>.</div></div>
+<fieldset class="form-fieldset"><legend class="h4">Agent template (for agent steps)</legend>
+{{with .P.Agent}}
+<div class="mb-3"><label class="form-label" for="f-prov">Provider</label><input class="form-control" id="f-prov" name="agent_provider" value="{{.Provider}}" placeholder="openai">
+<div class="form-hint">The model provider the agent uses.</div></div>
+<div class="mb-3"><label class="form-label" for="f-tools">Tools</label><input class="form-control" id="f-tools" name="agent_tools" value="{{join .Tools}}">
+<div class="form-hint">Comma separated. Empty allows all tools.</div></div>
+<div class="mb-3"><label class="form-label" for="f-appr">Approval modes</label>
+<textarea class="form-control" id="f-appr" name="agent_approve" rows="3">{{kv .Approve}}</textarea>
+<div class="form-hint">One <code>class=mode</code> per line: <code>run=ask|allow</code>, <code>write=ask|allow-workspace</code>, <code>network=ask</code>, <code>spawn=ask|allow</code>.</div></div>
+{{else}}
+<div class="mb-3"><label class="form-label" for="f-prov">Provider label</label><input class="form-control" id="f-prov" name="agent_provider" value="">
+<div class="form-hint">The model provider the agent uses.</div></div>
+<div class="mb-3"><label class="form-label" for="f-tools">Tool labels</label><input class="form-control" id="f-tools" name="agent_tools" value="">
+<div class="form-hint">Comma separated. Empty allows all tools.</div></div>
+<div class="mb-3"><label class="form-label" for="f-appr">Approval modes</label>
+<textarea class="form-control" id="f-appr" name="agent_approve" rows="3"></textarea>
+<div class="form-hint">One <code>class=mode</code> per line: <code>run=ask|allow</code>, <code>write=ask|allow-workspace</code>, <code>network=ask</code>, <code>spawn=ask|allow</code>.</div></div>
+{{end}}
+</fieldset>
+<button class="btn btn-primary">{{if .New}}Create{{else}}Save{{end}}</button>
+</form>
+{{end}}
+{{define "tline"}}{{if eq .Kind "user"}}<li class="msg user"><div class="bubble">{{rich .Text}}</div></li>{{else if eq .Kind "assistant"}}<li class="msg assistant"><div class="bubble">{{rich .Text}}</div></li>{{else if eq .Kind "tool"}}<li class="toolrow"><span class="tool">&#9656; <b>{{.Tool}}</b>{{if .Arg}}: <span class="arg">{{.Arg}}</span>{{end}}</span>{{if .Badge}} <span class="badge bg-secondary-lt tbadge">{{.Badge}}</span>{{end}}{{if .HasResult}}<details class="{{if .Failed}}failed{{end}}"><summary>{{.First}}</summary><pre>{{.Full}}</pre>{{if .Note}}<div class="text-secondary">{{.Note}}</div>{{end}}</details>{{end}}{{if .SubSlot}}<details class="subtl" open><summary>subagent {{.SubSlot}}{{if .SubNote}}: {{.SubNote}}{{end}}</summary><ul class="list-unstyled">{{range .Children}}{{template "tline" .}}{{end}}</ul></details>{{end}}</li>{{else if eq .Kind "usage"}}<li class="usage">{{.Text}}</li>{{else if .Reasoning}}<li class="reasoning"><details><summary>Reasoning ({{.Dur}})</summary>{{if .Detail}}<pre>{{.Detail}}</pre>{{end}}</details></li>{{else}}<li>{{.Time}} <b>{{.Event}}</b> {{.Text}}</li>{{end}}{{end}}
+{{define "runtable"}}
+<div class="table-responsive"><table class="table table-vcenter card-table">
+<thead><tr><th>Run</th><th>Workflow</th><th>State</th><th>Started</th><th>By</th></tr></thead>
+{{range .}}<tr><td><a href="/runs/{{.ID}}">{{.ID}}</a></td><td>{{if eq .Workflow "prompt"}}<span class="text-secondary">prompt run</span>{{else}}{{.Workflow}}{{end}}</td><td><span class="badge bg-{{tone .State}}-lt">{{.State}}</span></td><td>{{ts .Created}}</td><td>{{.Actor}}</td></tr>
+{{else}}<tr><td colspan="5" class="text-secondary">No runs.</td></tr>{{end}}
+</table></div>
+{{end}}

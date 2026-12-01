@@ -1,0 +1,50 @@
+<!-- Copyright 2026, Dario Casalinuovo. All rights reserved. -->
+{{define "content"}}
+{{with .Data}}
+{{if .Pending}}
+<div class="alert alert-warning" role="alert"><h3 class="alert-title"><svg class="icon"><use href="#i-alert-triangle"/></svg> {{len .Pending}} pending approval{{if ne (len .Pending) 1}}s{{end}}</h3>
+<div class="list-group list-group-flush">
+{{range .Pending}}<a class="list-group-item list-group-item-action d-flex justify-content-between" href="/runs/{{.Run}}"><span><strong>{{.Run}}</strong> / {{.Step}}{{if .Text}} - {{.Text}}{{end}}</span><span class="btn btn-sm btn-warning">Review</span></a>
+{{end}}</div></div>
+{{else}}
+<div class="alert alert-success" role="alert"><svg class="icon"><use href="#i-circle-check"/></svg> No approvals waiting.</div>
+{{end}}
+<div class="row row-cards mb-3">
+<div class="col-6 col-md-3"><a class="card card-link card-link-pop" href="/projects"><div class="card-body d-flex align-items-center gap-2"><svg class="icon"><use href="#i-folder"/></svg> <strong>Projects</strong></div></a></div>
+<div class="col-6 col-md-3"><a class="card card-link card-link-pop" href="/workflows"><div class="card-body d-flex align-items-center gap-2"><svg class="icon"><use href="#i-hierarchy-2"/></svg> <strong>Workflows</strong></div></a></div>
+<div class="col-6 col-md-3"><a class="card card-link card-link-pop" href="/runs"><div class="card-body d-flex align-items-center gap-2"><svg class="icon"><use href="#i-player-play"/></svg> <strong>Runs</strong></div></a></div>
+<div class="col-6 col-md-3"><a class="card card-link card-link-pop" href="/audit"><div class="card-body d-flex align-items-center gap-2"><svg class="icon"><use href="#i-history"/></svg> <strong>Audit</strong></div></a></div>
+</div>
+<div class="card mb-3" id="new-run"><div class="card-header"><h3 class="card-title"><svg class="icon"><use href="#i-send"/></svg> New run</h3></div>
+<div class="card-body">
+{{if .Projects}}
+<form method="post" action="/prompt" class="mb-3">
+<input type="hidden" name="csrf" value="{{$.CSRF}}">
+<div class="row g-2">
+<div class="col-md-3"><label class="form-label" for="d-proj">Project</label><select class="form-select" id="d-proj" name="project">{{range .Projects}}<option>{{.}}</option>{{end}}</select></div>
+<div class="col-md-9"><label class="form-label" for="d-prompt">Prompt</label><textarea class="form-control" id="d-prompt" name="prompt" rows="2" required placeholder="What should the agent do?"></textarea></div>
+</div>
+<button class="btn btn-primary mt-2"><svg class="icon"><use href="#i-send"/></svg> Send</button>
+</form>
+{{else}}<p class="text-secondary">No projects yet. <a href="/projects">Create one</a> to send prompts.</p>{{end}}
+{{if .Workflows}}<div class="subheader mb-2">Or run a workflow</div>
+<div class="d-flex flex-wrap gap-2">{{range .Workflows}}<form method="post" action="/workflows/{{.Name}}/run" class="m-0"><input type="hidden" name="csrf" value="{{$.CSRF}}"><button class="btn btn-outline-primary"><svg class="icon"><use href="#i-player-play"/></svg> {{.Name}}{{if .Project}} <span class="text-secondary ms-1">({{.Project}})</span>{{end}}</button></form>{{end}}</div>{{end}}
+</div></div>
+<div class="row row-deck row-cards mb-3">
+<div class="col-6 col-lg-3"><div class="card"><div class="card-body"><div class="subheader">Cells running</div><div class="h1 mb-0" data-stat="cells">{{.CellsRunning}}</div></div></div></div>
+<div class="col-6 col-lg-3"><div class="card"><div class="card-body"><div class="subheader">Runs active</div><div class="h1 mb-0">{{.RunsActive}}</div></div></div></div>
+<div class="col-6 col-lg-3"><div class="card"><div class="card-body"><div class="subheader">Runs today</div><div class="h1 mb-0">{{.RunsToday}}</div></div></div></div>
+<div class="col-6 col-lg-3"><div class="card"><div class="card-body"><div class="subheader">Failed today</div><div class="h1 mb-0{{if .RunsFailed}} text-red{{end}}">{{.RunsFailed}}</div></div></div></div>
+</div>
+<div class="row row-cards">
+<div class="col-lg-8"><div class="card"><div class="card-header"><h3 class="card-title">Recent runs</h3><div class="card-actions"><a href="/runs">All runs</a></div></div>
+{{template "runtable" .Recent}}</div></div>
+<div class="col-lg-4"><div class="card"><div class="card-header"><h3 class="card-title">Recent activity</h3><div class="card-actions"><a href="/audit">Audit</a></div></div>
+<div class="card-body"><ul class="timeline">
+{{range .Audit}}<li class="timeline-event"><div class="timeline-event-icon bg-{{auditTone .Kind}}-lt"><svg class="icon"><use href="#i-shield-check"/></svg></div>
+<div class="card timeline-event-card"><div class="card-body"><div class="text-secondary float-end">{{ts .Time}}</div><h4>{{.Kind}}</h4><p class="text-secondary mb-0">{{.Actor}}{{if .Run}} on <a href="/runs/{{.Run}}">{{.Run}}</a>{{end}}{{if .Detail}}: {{.Detail}}{{end}}</p></div></div></li>
+{{else}}<li class="text-secondary">Nothing recorded.</li>{{end}}
+</ul></div></div></div>
+</div>
+{{end}}
+{{end}}

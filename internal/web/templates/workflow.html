@@ -1,0 +1,15 @@
+<!-- Copyright 2026, Dario Casalinuovo. All rights reserved. -->
+{{define "content"}}
+<p class="text-secondary">Project <a href="/projects/{{.Data.W.Project}}">{{.Data.W.Project}}</a>{{if .Data.W.Description}} - {{.Data.W.Description}}{{end}}</p>
+<div class="btn-list mb-3">
+<form method="post" action="/workflows/{{.Data.W.Name}}/run" class="d-inline"><input type="hidden" name="csrf" value="{{.CSRF}}"><button class="btn btn-primary"><svg class="icon"><use href="#i-player-play"/></svg> Run</button></form>
+<a class="btn" href="/workflows/{{.Data.W.Name}}/edit"><svg class="icon"><use href="#i-edit"/></svg> Edit</a>
+<form method="post" action="/workflows/{{.Data.W.Name}}/delete" class="d-inline" data-confirm="Delete this workflow?"><input type="hidden" name="csrf" value="{{.CSRF}}"><button class="btn btn-outline-danger"><svg class="icon"><use href="#i-trash"/></svg> Delete</button></form>
+</div>
+<div class="card mb-3"><div class="card-header"><h3 class="card-title">Steps</h3></div><div class="table-responsive"><table class="table table-vcenter card-table">
+<thead><tr><th>Step</th><th>Kind</th><th>After</th><th>Command / message</th></tr></thead>
+{{range .Data.W.Steps}}<tr><td>{{.Name}}</td><td>{{.Kind}}</td><td>{{join .After}}</td><td>{{if eq .Kind "cell"}}<code>{{join .Argv}}</code>{{else}}{{.Message}}{{end}}</td></tr>{{end}}
+</table></div></div>
+<div class="card mb-3"><div class="card-header"><h3 class="card-title">Source</h3></div><div class="card-body"><pre class="panel">{{.Data.W.Text}}</pre></div></div>
+<div class="card"><div class="card-header"><h3 class="card-title">Runs</h3></div>{{template "runtable" .Data.Runs}}</div>
+{{end}}

@@ -1,0 +1,27 @@
+/* Copyright 2026, Dario Casalinuovo. All rights reserved. */
+.mono, pre, code { font-family: ui-monospace, monospace; }
+textarea.mono { font-size: .85rem; }
+.panel { background: var(--tblr-bg-surface-secondary); border: 1px solid var(--tblr-border-color); border-radius: var(--tblr-border-radius); padding: .6rem; margin: 0 0 .5rem; max-height: 24rem; overflow: auto; white-space: pre-wrap; word-break: break-all; font-size: .85rem; }
+ul.panel { white-space: normal; word-break: normal; }
+.panel li { padding: .1rem 0; }
+.compare { display: flex; gap: 1rem; align-items: flex-start; overflow-x: auto; }
+.compare .variant { flex: 1 1 0; min-width: 18rem; }
+.transcript li.reasoning { color: var(--tblr-secondary); font-size: .9em; list-style: none; }
+.transcript li.reasoning pre { white-space: pre-wrap; max-height: 12rem; }
+.page-body form.d-inline { display: inline; }
+.transcript li { list-style: none; }
+.transcript li.msg { display: flex; margin: .4rem 0; }
+.transcript li.msg.user { justify-content: flex-end; }
+.transcript .bubble { max-width: 85%; padding: .45rem .7rem; border-radius: .6rem; white-space: pre-wrap; word-break: break-word; border: 1px solid var(--tblr-border-color); background: var(--tblr-bg-surface); }
+.transcript li.user .bubble { background: var(--tblr-primary-lt); }
+.transcript .bubble.typing { opacity: .75; }
+.transcript .bubble pre { white-space: pre-wrap; margin: .3rem 0; padding: .4rem; background: var(--tblr-bg-surface-secondary); border-radius: .3rem; }
+.transcript li.toolrow { font-size: .9em; margin: .2rem 0 .2rem 1rem; }
+.transcript li.toolrow .tool { font-family: ui-monospace, monospace; }
+.transcript li.toolrow .tbadge { font-size: .75em; }
+.transcript li.toolrow details { margin-left: 1rem; color: var(--tblr-secondary); }
+.transcript li.toolrow details.failed, .transcript li.toolrow details.failed summary { color: var(--tblr-danger); }
+.transcript li.toolrow details pre { white-space: pre-wrap; max-height: 14rem; overflow: auto; }
+.transcript li.usage { color: var(--tblr-secondary); font-size: .75em; margin: 0 0 .3rem 1rem; }
+.transcript details.subtl { margin: .2rem 0 .2rem 1rem; padding-left: .6rem; border-left: 2px solid var(--tblr-border-color); }
+.transcript details.subtl > ul { margin: 0; }

@@ -1,0 +1,21 @@
+<!-- Copyright 2026, Dario Casalinuovo. All rights reserved. -->
+{{define "content"}}
+{{with .Data.Run}}<p>Variants of run <a href="/runs/{{.ID}}">{{.ID}}</a></p>{{end}}
+{{if not .Data.Cols}}<div class="empty"><p class="empty-title">This run has no steps with a variant label.</p></div>{{else}}
+<div class="compare">
+{{range .Data.Cols}}
+<div class="card variant"><div class="card-header"><h3 class="card-title">{{.Variant}}</h3><div class="card-actions"><span class="badge bg-{{tone .State}}-lt">{{.State}}</span></div></div>
+<div class="card-body">
+<p class="text-secondary">step <code>{{.Step}}</code>, {{.Kind}}{{if .Duration}}, {{.Duration}}{{end}}{{if eq .Kind "fork" "cell"}}{{if .Duration}}, exit {{.Exit}}{{end}}{{end}}
+{{if .Error}}<span class="text-danger err">{{.Error}}</span>{{end}}</p>
+{{if eq .Kind "agent"}}
+<ul class="transcript list-unstyled panel">{{range .Transcript}}{{template "tline" .}}{{end}}</ul>
+{{else}}
+<pre class="log panel">{{.Log}}</pre>
+{{end}}
+{{if .Artifacts}}{{$step := .Step}}<p>Artifacts:</p><ul>{{range .Artifacts}}<li><a href="/runs/{{$.RunID}}/artifacts/{{$step}}/{{.}}">{{.}}</a></li>{{end}}</ul>{{end}}
+</div></div>
+{{end}}
+</div>
+{{end}}
+{{end}}

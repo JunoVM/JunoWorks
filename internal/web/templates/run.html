@@ -1,0 +1,59 @@
+<!-- Copyright 2026, Dario Casalinuovo. All rights reserved. -->
+{{define "content"}}
+{{with .Data.Run}}
+<div class="card mb-3"><div class="card-body d-flex flex-wrap align-items-center gap-3">
+<div><span class="text-secondary">Run</span> <strong>{{.ID}}</strong></div>
+<div><span class="badge bg-{{tone .State}}-lt" data-run-state data-tone="{{tone .State}}">{{.State}}</span></div>
+<div class="text-secondary">{{if or (eq .Workflow "prompt") (eq .Workflow "")}}Prompt run{{else}}Workflow <a href="/workflows/{{.Workflow}}">{{.Workflow}}</a>{{end}}, project <a href="/projects/{{.Project}}">{{.Project}}</a>, started {{ts .Created}} by {{.Actor}}.
+{{if .CancelBy}}Cancelled by {{.CancelBy}} at {{ts .CancelAt}}.{{end}}
+{{if .Interrupt}}Interrupted: {{.Interrupt}}.{{end}}</div>
+<div class="ms-auto btn-list">
+{{if hasVariants .Steps}}<a class="btn" href="/runs/{{.ID}}/compare"><svg class="icon"><use href="#i-git-compare"/></svg> Compare variants</a>{{end}}
+{{if eq .State "running"}}<form method="post" action="/runs/{{.ID}}/cancel" class="d-inline"><input type="hidden" name="csrf" value="{{$.CSRF}}"><button class="btn btn-outline-danger">Cancel run</button></form>{{end}}
+</div></div></div>
+{{range .Steps}}
+<div class="card mb-3 step">
+<div class="card-header"><h3 class="card-title"><span class="status-dot bg-{{tone .State}}{{if eq .State "running"}} status-dot-animated{{end}}" data-dot-of="{{.Name}}"></span> {{.Name}}</h3>
+<div class="card-actions"><span class="badge bg-{{tone .State}}-lt" data-state-of="{{.Name}}" data-tone="{{tone .State}}">{{.State}}</span></div></div>
+<div class="card-body">
+<p class="text-secondary">{{.Kind}}{{if dur .}}, {{dur .}}{{end}}{{if .After}}, after {{join .After}}{{end}}{{if .Variant}}, variant {{.Variant}}{{end}}{{if .Snapshot}}, snapshot <code>{{.Snapshot}}</code>{{end}}{{if .Cell}}, cell <code>{{.Cell}}</code>{{end}}{{if eq .State "succeeded" "failed"}}{{if eq .Kind "cell" "fork"}}, exit {{.Exit}}{{end}}{{end}}
+{{if .Error}}<span class="text-danger err">{{.Error}}</span>{{end}}</p>
+{{if eq .Kind "approval"}}
+<p>{{.Message}}{{if .DecidedBy}} Decided by {{.DecidedBy}} at {{ts .DecidedAt}}.{{end}}</p>
+{{if eq .State "waiting"}}
+<div class="alert alert-warning mb-0"><div class="btn-list">
+<form method="post" action="/runs/{{$.RunID}}/steps/{{.Name}}/approve" class="d-inline"><input type="hidden" name="csrf" value="{{$.CSRF}}"><button class="btn btn-success">Approve</button></form>
+<form method="post" action="/runs/{{$.RunID}}/steps/{{.Name}}/reject" class="d-inline"><input type="hidden" name="csrf" value="{{$.CSRF}}"><button class="btn btn-danger">Reject</button></form>
+</div></div>
+{{end}}
+{{else if eq .Kind "agent"}}
+{{if .Prompt}}<p>Prompt: <code>{{.Prompt}}</code></p>{{end}}
+{{if .Session}}<p>Session <code>{{.Session}}</code></p>{{end}}
+{{$step := .Name}}
+{{range .Pending}}
+<div class="alert alert-warning pending" role="alert"><div class="mb-2"><strong>{{.ID}}</strong> {{.Class}} {{.Tool}}: {{.Summary}}</div>
+<div class="btn-list">
+<form method="post" action="/runs/{{$.RunID}}/steps/{{$step}}/approve?approval={{.ID}}" class="d-inline"><input type="hidden" name="csrf" value="{{$.CSRF}}"><button class="btn btn-success">Approve</button></form>
+<form method="post" action="/runs/{{$.RunID}}/steps/{{$step}}/always?approval={{.ID}}" class="d-inline"><input type="hidden" name="csrf" value="{{$.CSRF}}"><button class="btn">Always</button></form>
+<form method="post" action="/runs/{{$.RunID}}/steps/{{$step}}/reject?approval={{.ID}}" class="d-inline"><input type="hidden" name="csrf" value="{{$.CSRF}}"><button class="btn btn-danger">Reject</button></form>
+</div></div>
+{{end}}
+<ul class="transcript list-unstyled panel" data-transcript-of="{{.Name}}">{{range index $.Data.Transcripts .Name}}{{template "tline" .}}{{end}}</ul>
+{{with index $.Data.Pools .Name}}<div class="card mb-2 pool"><div class="card-header"><h4 class="card-title">Cell pool</h4></div><div class="table-responsive"><table class="table table-sm card-table">
+<thead><tr><th>Slot</th><th>State</th><th>Last</th><th>Files changed</th></tr></thead>
+{{range .}}<tr><td><code>{{.Slot}}</code></td><td>{{.State}}</td><td>{{.Last}}</td><td>{{.Files}}</td></tr>{{end}}
+</table></div></div>{{end}}
+<p class="thinking text-secondary" data-thinking-of="{{.Name}}" hidden><span class="spinner-border spinner-border-sm" role="status"></span> thinking</p>
+<p class="mb-0"><a href="/runs/{{$.RunID}}/steps/{{.Name}}/transcript">raw transcript</a></p>
+{{else if eq .Kind "snapshot"}}
+{{else}}
+<pre class="log panel" data-log-of="{{.Name}}">{{index $.Data.Logs .Name}}</pre>
+{{if .LogTrunc}}<p class="text-secondary">Log truncated.</p>{{end}}
+{{if .Artifacts}}{{$step := .Name}}<p>Artifacts:</p><ul>{{range .Artifacts}}<li><a href="/runs/{{$.RunID}}/artifacts/{{$step}}/{{.}}">{{.}}</a></li>{{end}}</ul>{{end}}
+{{end}}
+</div></div>
+{{end}}
+<div class="card"><div class="card-header"><h3 class="card-title">Events</h3></div><div class="card-body">
+<ul id="events" class="list-unstyled mb-0">{{range $.Data.Events}}<li>{{ts .Time}} {{.Type}}{{if .Step}} [{{.Step}}]{{end}}: {{.Msg}}</li>{{end}}</ul></div></div>
+{{end}}
+{{end}}

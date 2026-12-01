@@ -1,0 +1,60 @@
+<!-- Copyright 2026, Dario Casalinuovo. All rights reserved. -->
+{{define "layout"}}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="csrf" content="{{.CSRF}}">
+<title>{{.Title}} - junoworks</title>
+<link rel="stylesheet" href="/static/vendor/tabler/tabler.min.css">
+<link rel="stylesheet" href="/static/app.css">
+<script src="/static/theme.js"></script>
+<script src="/static/vendor/tabler/tabler.min.js" defer></script>
+<script src="/static/app.js" defer></script>
+</head>
+<body{{if .RunID}} data-run="{{.RunID}}"{{end}}>
+{{template "icons"}}
+{{if .Actor}}<div class="page">
+<aside class="navbar navbar-vertical navbar-expand-sm" data-bs-theme="dark">
+<div class="container-fluid">
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#sidebar-menu" aria-controls="sidebar-menu" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+<h1 class="navbar-brand navbar-brand-autodark"><a href="/">junoworks</a></h1>
+<div class="collapse navbar-collapse" id="sidebar-menu">
+<ul class="navbar-nav pt-lg-3">
+{{template "navitem" (navItem . "home" "/" "layout-dashboard" "Dashboard")}}
+{{template "navitem" (navItem . "projects" "/projects" "folder" "Projects")}}
+{{template "navitem" (navItem . "workflows" "/workflows" "hierarchy-2" "Workflows")}}
+{{template "navitem" (navItem . "runs" "/runs" "player-play" "Runs")}}
+{{template "navitem" (navItem . "audit" "/audit" "history" "Audit")}}
+{{if eq .Role "admin"}}{{template "navitem" (navItem . "users" "/users" "users" "Users")}}{{end}}
+</ul>
+<form method="post" action="/logout" class="d-sm-none mt-3"><input type="hidden" name="csrf" value="{{.CSRF}}"><button class="btn btn-sm w-100">Log out ({{.Actor}})</button></form>
+</div>
+</div>
+</aside>
+<header class="navbar navbar-expand-md d-none d-sm-flex d-print-none">
+<div class="container-xl">
+<div class="navbar-nav flex-row order-md-last ms-auto align-items-center gap-2">
+<button type="button" class="btn btn-icon" id="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode"><svg class="icon"><use href="#i-moon"/></svg></button>
+<span class="text-secondary">{{.Actor}}{{if .Role}} <span class="badge bg-blue-lt">{{.Role}}</span>{{end}}</span>
+<form method="post" action="/logout" class="m-0"><input type="hidden" name="csrf" value="{{.CSRF}}"><button class="btn btn-ghost-secondary"><svg class="icon"><use href="#i-logout"/></svg> Log out</button></form>
+</div>
+</div>
+</header>
+<div class="page-wrapper">
+<div class="page-header d-print-none"><div class="container-xl"><h2 class="page-title">{{.Title}}</h2></div></div>
+<div class="page-body"><div class="container-xl">
+{{if .Err}}<div class="alert alert-danger" role="alert">{{.Err}}</div>{{end}}
+{{template "content" .}}
+</div></div>
+</div>
+</div>
+{{else}}<div class="page page-center"><div class="container container-tight py-4">
+<div class="text-center mb-4"><span class="navbar-brand navbar-brand-autodark h1">junoworks</span></div>
+{{if .Err}}<div class="alert alert-danger" role="alert">{{.Err}}</div>{{end}}
+{{template "content" .}}
+</div></div>
+{{end}}
+</body>
+</html>{{end}}
+{{define "navitem"}}<li class="nav-item{{if eq .Cur .Key}} active{{end}}"><a class="nav-link" href="{{.Href}}"><span class="nav-link-icon d-inline-block"><svg class="icon"><use href="#i-{{.Icon}}"/></svg></span><span class="nav-link-title">{{.Label}}</span></a></li>{{end}}
