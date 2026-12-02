@@ -2,7 +2,7 @@
      SPDX-License-Identifier: LGPL-2.1-or-later -->
 # junoworks
 
-A local web app for running workflows on top of [juno](../junovm) and [junocode](../junocode). A workflow is a text file of steps. Some steps run commands in isolated juno cells, some hand a prompt to a junocode agent, and some stop and wait for you to approve. You watch the run in a browser, with logs, the agent's transcript and the files it produced.
+A local web app for running workflows on top of [juno](https://github.com/JunoVM/JunoVM) and [junocode](https://github.com/JunoVM/junocode). A workflow is a text file of steps. Some steps run commands in isolated juno cells, some hand a prompt to a junocode agent, and some stop and wait for you to approve. You watch the run in a browser, with logs, the agent's transcript and the files it produced.
 
 It listens on 127.0.0.1 only. Anything beyond that takes an explicit flag.
 
