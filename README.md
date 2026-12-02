@@ -31,6 +31,22 @@ By hand:
 
 The token also works as `Authorization: Bearer TOKEN` against the JSON API. The CLI talks to a unix socket and needs no token.
 
+## Install
+
+    make build
+    install -m 755 bin/junoworks ~/.local/bin/
+
+`make build` puts `junoworks` in `bin/`; copy it to any directory on your `PATH`, or run it from there. It needs `juno` and `juno-init` installed (see the [juno README](https://github.com/JunoVM/JunoVM)), and `junocode` for agent steps (`--junocode-bin` points at it). The only Go dependency is juno's client module, pinned in `go.mod`.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `junoworks serve` | start the web app (`--port`, `--data`, `--junocode-bin`, `--parallel`) |
+| `junoworks token` | print the login token |
+| `junoworks run [--no-wait] WORKFLOW` | start a workflow run from the command line and wait for it |
+| `junoworks user add\|rm\|list [NAME [viewer\|operator\|admin]]` | manage accounts and their roles |
+
 ## Tests
 
     make test       unit tests against a mock junocode socket
@@ -54,6 +70,13 @@ The token also works as `Authorization: Bearer TOKEN` against the JSON API. The 
 
 - `docs/quickstart.md`: first run, config, projects
 - `docs/workflows.md`: the workflow file format
+
+## Related projects
+
+- [juno](https://github.com/JunoVM/JunoVM): the sandbox engine; every cell step is a juno cell, and snapshots and forks are juno's.
+- [junocode](https://github.com/JunoVM/junocode): the coding agent behind agent steps.
+- [chnonroot](https://github.com/JunoVM/chnonroot): a rootless, hardened `chroot`.
+- [xdlinker](https://github.com/JunoVM/xdlinker): build-time code-layout shuffling, used for juno's diversified builds.
 
 ## Licence
 
