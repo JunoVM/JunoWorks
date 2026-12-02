@@ -59,7 +59,6 @@ function renderAgentEvent(ul, x) {
     }
     function paint(r) {
       r.tool.textContent = '▸ ' + r.name + (r.arg ? ': ' + r.arg : '');
-      if (r.tool.firstChild) { /* name bold not needed live */ }
     }
     function num(n) { return n >= 1000 ? (n / 1000).toFixed(1) + 'k' : String(Math.round(n || 0)); }
     switch (x.event) {

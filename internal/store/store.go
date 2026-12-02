@@ -1,8 +1,6 @@
 // Copyright 2026, Dario Casalinuovo. All rights reserved.
 
-// Package store persists junoworks state behind the Store interface. The
-// shipped implementation keeps JSON files; a SQLite backend can implement the
-// same interface later.
+// Package store persists junoworks state behind the Store interface.
 package store
 
 import (
