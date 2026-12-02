@@ -8,10 +8,10 @@ import (
 	"strings"
 	"testing"
 
-	"juno.local/junoworks/internal/engine"
-	"juno.local/junoworks/internal/model"
-	"juno.local/junoworks/internal/store"
-	"juno.local/junoworks/internal/users"
+	"github.com/JunoVM/junoworks/internal/engine"
+	"github.com/JunoVM/junoworks/internal/model"
+	"github.com/JunoVM/junoworks/internal/store"
+	"github.com/JunoVM/junoworks/internal/users"
 )
 
 // addUser registers a user with a private store and engine; returns the token.

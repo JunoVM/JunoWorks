@@ -8,7 +8,7 @@ import (
 	"testing"
 	"time"
 
-	"juno.local/junoworks/internal/model"
+	"github.com/JunoVM/junoworks/internal/model"
 )
 
 func TestCompareView(t *testing.T) {

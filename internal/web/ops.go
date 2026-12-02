@@ -7,8 +7,8 @@ import (
 	"os"
 	"strings"
 
-	"juno.local/junoworks/internal/model"
-	"juno.local/junoworks/internal/store"
+	"github.com/JunoVM/junoworks/internal/model"
+	"github.com/JunoVM/junoworks/internal/store"
 )
 
 func (s *Server) saveProject(u *principal, p model.Project, create bool) error {

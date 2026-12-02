@@ -9,7 +9,7 @@ import (
 	"sync"
 	"testing"
 
-	"juno.local/junoworks/internal/model"
+	"github.com/JunoVM/junoworks/internal/model"
 )
 
 func TestAtomicAndPerms(t *testing.T) {

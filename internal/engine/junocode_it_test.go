@@ -8,9 +8,9 @@ import (
 	"testing"
 	"time"
 
-	"juno.local/junoworks/internal/model"
-	"juno.local/junoworks/internal/store"
-	"juno.local/junoworks/internal/supervisor"
+	"github.com/JunoVM/junoworks/internal/model"
+	"github.com/JunoVM/junoworks/internal/store"
+	"github.com/JunoVM/junoworks/internal/supervisor"
 )
 
 const itScript = `{"steps":[

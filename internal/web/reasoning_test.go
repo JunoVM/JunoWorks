@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"juno.local/junoworks/internal/junocode"
-	"juno.local/junoworks/internal/model"
+	"github.com/JunoVM/junoworks/internal/junocode"
+	"github.com/JunoVM/junoworks/internal/model"
 )
 
 func TestReasoningRendering(t *testing.T) {

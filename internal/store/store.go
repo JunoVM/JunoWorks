@@ -6,7 +6,7 @@ package store
 import (
 	"errors"
 
-	"juno.local/junoworks/internal/model"
+	"github.com/JunoVM/junoworks/internal/model"
 )
 
 // ErrNotFound is returned for a missing object.

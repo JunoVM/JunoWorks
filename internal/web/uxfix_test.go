@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"juno.local/junoworks/internal/model"
-	"juno.local/junoworks/internal/users"
+	"github.com/JunoVM/junoworks/internal/model"
+	"github.com/JunoVM/junoworks/internal/users"
 )
 
 // Pages a viewer sees must not offer actions the server would refuse

@@ -9,8 +9,8 @@ import (
 	"strconv"
 	"time"
 
-	"juno.local/junogo"
-	"juno.local/junoworks/internal/model"
+	"github.com/JunoVM/JunoVM/go"
+	"github.com/JunoVM/junoworks/internal/model"
 )
 
 // cellAPI is the part of juno the engine drives; tests substitute a fake.

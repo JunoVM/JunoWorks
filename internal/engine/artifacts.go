@@ -12,7 +12,7 @@ import (
 	"strings"
 	"syscall"
 
-	"juno.local/junoworks/internal/model"
+	"github.com/JunoVM/junoworks/internal/model"
 )
 
 const (

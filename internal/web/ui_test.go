@@ -13,8 +13,8 @@ import (
 	"testing"
 	"time"
 
-	"juno.local/junoworks/internal/model"
-	"juno.local/junoworks/internal/users"
+	"github.com/JunoVM/junoworks/internal/model"
+	"github.com/JunoVM/junoworks/internal/users"
 )
 
 func rec(ts int, event string, data map[string]any) string {

@@ -15,9 +15,9 @@ import (
 	"sync"
 	"time"
 
-	"juno.local/junogo"
-	"juno.local/junoworks/internal/model"
-	"juno.local/junoworks/internal/store"
+	"github.com/JunoVM/JunoVM/go"
+	"github.com/JunoVM/junoworks/internal/model"
+	"github.com/JunoVM/junoworks/internal/store"
 )
 
 // Config configures an Engine.

@@ -19,10 +19,10 @@ import (
 	"strings"
 	"time"
 
-	"juno.local/junoworks/internal/engine"
-	"juno.local/junoworks/internal/model"
-	"juno.local/junoworks/internal/store"
-	"juno.local/junoworks/internal/users"
+	"github.com/JunoVM/junoworks/internal/engine"
+	"github.com/JunoVM/junoworks/internal/model"
+	"github.com/JunoVM/junoworks/internal/store"
+	"github.com/JunoVM/junoworks/internal/users"
 )
 
 //go:embed templates/*.html

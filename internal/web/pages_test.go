@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"juno.local/junoworks/internal/engine"
-	"juno.local/junoworks/internal/store"
+	"github.com/JunoVM/junoworks/internal/engine"
+	"github.com/JunoVM/junoworks/internal/store"
 )
 
 func TestEveryPageRenders(t *testing.T) {

@@ -7,7 +7,7 @@ import (
 	"net/http"
 	"strings"
 
-	"juno.local/junoworks/internal/model"
+	"github.com/JunoVM/junoworks/internal/model"
 )
 
 func readBody(r *http.Request, v any) error {

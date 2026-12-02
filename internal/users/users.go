@@ -15,7 +15,7 @@ import (
 	"path/filepath"
 	"sort"
 
-	"juno.local/junoworks/internal/model"
+	"github.com/JunoVM/junoworks/internal/model"
 )
 
 // Roles, weakest first.

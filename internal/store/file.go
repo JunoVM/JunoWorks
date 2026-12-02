@@ -14,7 +14,7 @@ import (
 	"sync"
 	"time"
 
-	"juno.local/junoworks/internal/model"
+	"github.com/JunoVM/junoworks/internal/model"
 )
 
 // MaxLog caps one step log on disk; the head is kept.

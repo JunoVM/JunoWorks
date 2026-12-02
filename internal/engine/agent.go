@@ -11,8 +11,8 @@ import (
 	"sync"
 	"time"
 
-	"juno.local/junoworks/internal/junocode"
-	"juno.local/junoworks/internal/model"
+	"github.com/JunoVM/junoworks/internal/junocode"
+	"github.com/JunoVM/junoworks/internal/model"
 )
 
 // agentCtl is the live control connection of one agent step.

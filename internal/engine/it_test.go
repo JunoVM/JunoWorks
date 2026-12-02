@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"juno.local/junoworks/internal/model"
-	"juno.local/junoworks/internal/store"
+	"github.com/JunoVM/junoworks/internal/model"
+	"github.com/JunoVM/junoworks/internal/store"
 )
 
 func wait(t *testing.T, st store.Store, id string, f func(model.Run) bool) model.Run {
