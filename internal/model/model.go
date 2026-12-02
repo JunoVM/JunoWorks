@@ -1,4 +1,5 @@
-// Copyright 2026, Dario Casalinuovo. All rights reserved.
+// Copyright 2026, Dario Casalinuovo.
+// SPDX-License-Identifier: LGPL-2.1-or-later
 
 // Package model holds the junoworks data types and the workflow text format.
 package model

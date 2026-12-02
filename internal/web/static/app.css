@@ -1,4 +1,5 @@
-/* Copyright 2026, Dario Casalinuovo. All rights reserved. */
+/* Copyright 2026, Dario Casalinuovo.
+ * SPDX-License-Identifier: LGPL-2.1-or-later */
 .mono, pre, code { font-family: ui-monospace, monospace; }
 textarea.mono { font-size: .85rem; }
 .panel { background: var(--tblr-bg-surface-secondary); border: 1px solid var(--tblr-border-color); border-radius: var(--tblr-border-radius); padding: .6rem; margin: 0 0 .5rem; max-height: 24rem; overflow: auto; white-space: pre-wrap; word-break: break-all; font-size: .85rem; }

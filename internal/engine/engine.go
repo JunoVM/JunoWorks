@@ -1,4 +1,5 @@
-// Copyright 2026, Dario Casalinuovo. All rights reserved.
+// Copyright 2026, Dario Casalinuovo.
+// SPDX-License-Identifier: LGPL-2.1-or-later
 
 // Package engine runs workflows: it schedules steps of a run as a DAG and
 // executes each cell step as a juno named cell through junogo.

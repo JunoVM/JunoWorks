@@ -1,4 +1,5 @@
-<!-- Copyright 2026, Dario Casalinuovo. All rights reserved. -->
+<!-- Copyright 2026, Dario Casalinuovo.
+     SPDX-License-Identifier: LGPL-2.1-or-later -->
 {{define "content"}}
 {{with .Data.Run}}<p>Variants of run <a href="/runs/{{.ID}}">{{.ID}}</a></p>{{end}}
 {{if not .Data.Cols}}<div class="empty"><p class="empty-title">This run has no steps with a variant label.</p></div>{{else}}

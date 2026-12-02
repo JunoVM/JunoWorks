@@ -1,4 +1,5 @@
-<!-- Copyright 2026, Dario Casalinuovo. All rights reserved. -->
+<!-- Copyright 2026, Dario Casalinuovo.
+     SPDX-License-Identifier: LGPL-2.1-or-later -->
 {{define "content"}}
 <div class="mb-3 btn-list">
 <a class="btn btn-sm{{if eq $.Data.Kind ""}} active{{end}}" aria-current="{{if eq $.Data.Kind ""}}true{{else}}false{{end}}" href="/audit">All</a> <a class="btn btn-sm{{if eq $.Data.Kind "policy_denied"}} active{{end}}" aria-current="{{if eq $.Data.Kind "policy_denied"}}true{{else}}false{{end}}" href="/audit?kind=policy_denied">Policy denied</a> <a class="btn btn-sm{{if eq $.Data.Kind "policy_allowed"}} active{{end}}" aria-current="{{if eq $.Data.Kind "policy_allowed"}}true{{else}}false{{end}}" href="/audit?kind=policy_allowed">Policy allowed</a> <a class="btn btn-sm{{if eq $.Data.Kind "approval"}} active{{end}}" aria-current="{{if eq $.Data.Kind "approval"}}true{{else}}false{{end}}" href="/audit?kind=approval">Approvals</a> <a class="btn btn-sm{{if eq $.Data.Kind "cancel"}} active{{end}}" aria-current="{{if eq $.Data.Kind "cancel"}}true{{else}}false{{end}}" href="/audit?kind=cancel">Cancels</a>

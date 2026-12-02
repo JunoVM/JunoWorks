@@ -1,4 +1,5 @@
-// Copyright 2026, Dario Casalinuovo. All rights reserved.
+// Copyright 2026, Dario Casalinuovo.
+// SPDX-License-Identifier: LGPL-2.1-or-later
 
 // Package users keeps the accounts of a multi-user junoworks: a name, a role
 // and the hash of an API token. Every user owns a private data tree.

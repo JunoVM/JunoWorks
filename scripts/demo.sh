@@ -1,5 +1,6 @@
 #!/bin/sh
-# Copyright 2026, Dario Casalinuovo. All rights reserved.
+# Copyright 2026, Dario Casalinuovo.
+# SPDX-License-Identifier: LGPL-2.1-or-later
 #
 # Local demo: a private data dir under .demo/, a junocode config for the
 # OpenCode Go endpoint, a demo project and workflow, then junoworks on

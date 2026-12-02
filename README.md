@@ -1,4 +1,5 @@
-<!-- Copyright 2026, Dario Casalinuovo. All rights reserved. -->
+<!-- Copyright 2026, Dario Casalinuovo.
+     SPDX-License-Identifier: LGPL-2.1-or-later -->
 # junoworks
 
 A local web app for running workflows on top of [juno](../junovm) and [junocode](../junocode). A workflow is a text file of steps. Some steps run commands in isolated juno cells, some hand a prompt to a junocode agent, and some stop and wait for you to approve. You watch the run in a browser, with logs, the agent's transcript and the files it produced.
