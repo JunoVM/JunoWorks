@@ -17,6 +17,7 @@
 </div>
 <div class="card mb-3" id="new-run"><div class="card-header"><h3 class="card-title"><svg class="icon"><use href="#i-send"/></svg> New run</h3></div>
 <div class="card-body">
+{{if ne $.Role "viewer"}}
 {{if .Projects}}
 <form method="post" action="/prompt" class="mb-3">
 <input type="hidden" name="csrf" value="{{$.CSRF}}">
@@ -27,8 +28,9 @@
 <button class="btn btn-primary mt-2"><svg class="icon"><use href="#i-send"/></svg> Send</button>
 </form>
 {{else}}<p class="text-secondary">No projects yet. <a href="/projects">Create one</a> to send prompts.</p>{{end}}
+{{else}}<p class="text-secondary">Viewers cannot start runs. Ask an operator.</p>{{end}}
 {{if .Workflows}}<div class="subheader mb-2">Or run a workflow</div>
-<div class="d-flex flex-wrap gap-2">{{range .Workflows}}<form method="post" action="/workflows/{{.Name}}/run" class="m-0"><input type="hidden" name="csrf" value="{{$.CSRF}}"><button class="btn btn-outline-primary"><svg class="icon"><use href="#i-player-play"/></svg> {{.Name}}{{if .Project}} <span class="text-secondary ms-1">({{.Project}})</span>{{end}}</button></form>{{end}}</div>{{end}}
+<div class="d-flex flex-wrap gap-2">{{range .Workflows}}{{if ne $.Role "viewer"}}<form method="post" action="/workflows/{{.Name}}/run" class="m-0"><input type="hidden" name="csrf" value="{{$.CSRF}}"><button class="btn btn-outline-primary"><svg class="icon"><use href="#i-player-play"/></svg> {{.Name}}{{if .Project}} <span class="text-secondary ms-1">({{.Project}})</span>{{end}}</button></form>{{else}}<span class="text-secondary">{{.Name}} (operator required to run)</span>{{end}}{{end}}</div>{{end}}
 </div></div>
 <div class="row row-deck row-cards mb-3">
 <div class="col-6 col-lg-3"><div class="card"><div class="card-body"><div class="subheader">Cells running</div><div class="h1 mb-0" data-stat="cells">{{.CellsRunning}}</div></div></div></div>

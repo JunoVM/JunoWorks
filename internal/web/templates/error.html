@@ -1,2 +1,2 @@
 <!-- Copyright 2026, Dario Casalinuovo. All rights reserved. -->
-{{define "content"}}<div class="empty"><p class="empty-title">{{.Title}}</p><div class="empty-action"><a class="btn btn-primary" href="/">Back to dashboard</a></div></div>{{end}}
+{{define "content"}}<div class="empty"><p class="empty-title">{{.Title}}</p>{{if .Err}}<p class="text-secondary">{{.Err}}</p>{{end}}<div class="empty-action"><a class="btn" href="javascript:history.back()">Go back</a> <a class="btn btn-primary" href="/">Back to dashboard</a></div></div>{{end}}

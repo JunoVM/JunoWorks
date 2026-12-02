@@ -1,6 +1,6 @@
 <!-- Copyright 2026, Dario Casalinuovo. All rights reserved. -->
 {{define "content"}}
-<div class="mb-3"><a class="btn btn-primary" href="/workflows/new"><svg class="icon"><use href="#i-plus"/></svg> New workflow</a></div>
+<div class="mb-3">{{if eq .Role "admin"}}<a class="btn btn-primary" href="/workflows/new"><svg class="icon"><use href="#i-plus"/></svg> New workflow</a>{{else}}<span class="text-secondary">Only admins create workflows.</span>{{end}}</div>
 <div class="card"><div class="table-responsive"><table class="table table-vcenter card-table">
 <thead><tr><th>Name</th><th>Project</th><th>Steps</th></tr></thead>
 {{range .Data.Workflows}}<tr><td><a href="/workflows/{{.Name}}">{{.Name}}</a></td><td><a href="/projects/{{.Project}}">{{.Project}}</a></td><td>{{len .Steps}}</td></tr>

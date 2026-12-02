@@ -151,6 +151,14 @@ if (typeof document !== 'undefined') document.addEventListener('submit', functio
   if (m && !window.confirm(m)) ev.preventDefault();
 });
 
+// After a failed form post the error alert is at the top of the page, often
+// off-screen; focus it so the browser scrolls the cause into view.
+(function () {
+  if (typeof document === 'undefined') return;
+  var e = document.getElementById('page-error');
+  if (e) e.focus();
+})();
+
 (function () {
   if (typeof document === 'undefined') return;
   var b = document.getElementById('theme-toggle');

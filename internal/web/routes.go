@@ -563,7 +563,7 @@ func (s *Server) stepTranscriptText(w http.ResponseWriter, r *http.Request, p *p
 
 func (s *Server) pAudit(w http.ResponseWriter, r *http.Request, p *principal) {
 	es, err := s.audit(p, r.URL.Query().Get("kind"), r.URL.Query().Get("user"))
-	s.page(w, p, 200, "audit", "Audit", map[string]any{"Entries": es}, err)
+	s.page(w, p, 200, "audit", "Audit", map[string]any{"Entries": es, "Kind": r.URL.Query().Get("kind")}, err)
 }
 
 // audit lists the caller's own audit trail, newest first. An admin may name

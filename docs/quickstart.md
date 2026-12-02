@@ -77,11 +77,11 @@ README).
 
 Projects page, fill in:
 
-- Name and Workspace directory (an existing absolute path; agents and cells
-  work there).
+- Name and Workspace directory (an absolute path; leave it empty and
+  `~/junoworks/NAME` is created; agents and cells work there).
 - Agent template, needed for agent steps: provider label (informational),
   tool labels, and approval modes, one `class=mode` per line, e.g.
-  `read=allow`. Classes not listed ask a human.
+  `write=allow-workspace`. Classes not listed ask a human.
 - Optional: juno policy file, secret names, default juno options.
 
 API: `POST /api/projects` with the same fields as JSON.

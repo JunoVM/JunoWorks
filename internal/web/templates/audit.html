@@ -1,7 +1,7 @@
 <!-- Copyright 2026, Dario Casalinuovo. All rights reserved. -->
 {{define "content"}}
 <div class="mb-3 btn-list">
-<a class="btn btn-sm" href="/audit">All</a> <a class="btn btn-sm" href="/audit?kind=policy_denied">Policy denied</a> <a class="btn btn-sm" href="/audit?kind=policy_allowed">Policy allowed</a> <a class="btn btn-sm" href="/audit?kind=approval">Approvals</a> <a class="btn btn-sm" href="/audit?kind=cancel">Cancels</a>
+<a class="btn btn-sm{{if eq $.Data.Kind ""}} active{{end}}" aria-current="{{if eq $.Data.Kind ""}}true{{else}}false{{end}}" href="/audit">All</a> <a class="btn btn-sm{{if eq $.Data.Kind "policy_denied"}} active{{end}}" aria-current="{{if eq $.Data.Kind "policy_denied"}}true{{else}}false{{end}}" href="/audit?kind=policy_denied">Policy denied</a> <a class="btn btn-sm{{if eq $.Data.Kind "policy_allowed"}} active{{end}}" aria-current="{{if eq $.Data.Kind "policy_allowed"}}true{{else}}false{{end}}" href="/audit?kind=policy_allowed">Policy allowed</a> <a class="btn btn-sm{{if eq $.Data.Kind "approval"}} active{{end}}" aria-current="{{if eq $.Data.Kind "approval"}}true{{else}}false{{end}}" href="/audit?kind=approval">Approvals</a> <a class="btn btn-sm{{if eq $.Data.Kind "cancel"}} active{{end}}" aria-current="{{if eq $.Data.Kind "cancel"}}true{{else}}false{{end}}" href="/audit?kind=cancel">Cancels</a>
 </div>
 <div class="card"><div class="table-responsive"><table class="table table-vcenter card-table">
 <thead><tr><th>Time</th><th>Kind</th><th>Who</th><th>Run</th><th>Step</th><th>Detail</th></tr></thead>

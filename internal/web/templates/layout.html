@@ -44,14 +44,14 @@
 <div class="page-wrapper">
 <div class="page-header d-print-none"><div class="container-xl"><h2 class="page-title">{{.Title}}</h2></div></div>
 <div class="page-body"><div class="container-xl">
-{{if .Err}}<div class="alert alert-danger" role="alert">{{.Err}}</div>{{end}}
+{{if .Err}}<div class="alert alert-danger" role="alert" id="page-error" tabindex="-1">{{.Err}}</div>{{end}}
 {{template "content" .}}
 </div></div>
 </div>
 </div>
 {{else}}<div class="page page-center"><div class="container container-tight py-4">
 <div class="text-center mb-4"><span class="navbar-brand navbar-brand-autodark h1">junoworks</span></div>
-{{if .Err}}<div class="alert alert-danger" role="alert">{{.Err}}</div>{{end}}
+{{if .Err}}<div class="alert alert-danger" role="alert" id="page-error" tabindex="-1">{{.Err}}</div>{{end}}
 {{template "content" .}}
 </div></div>
 {{end}}

@@ -246,7 +246,7 @@ func (s *Server) fail(w http.ResponseWriter, r *http.Request, api bool, code int
 		writeJSON(w, code, map[string]string{"error": msg})
 		return
 	}
-	s.render(w, "error", Page{Title: fmt.Sprintf("%d %s", code, msg)}, code)
+	s.render(w, "error", Page{Title: fmt.Sprintf("%d %s", code, msg), Err: msg}, code)
 }
 
 func writeJSON(w http.ResponseWriter, code int, v any) {

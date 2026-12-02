@@ -5,7 +5,7 @@
 <input type="hidden" name="csrf" value="{{.CSRF}}">
 <div class="mb-3"><label class="form-label" for="text">Workflow file</label>
 <textarea class="form-control mono" id="text" name="text" rows="24" spellcheck="false">{{.Data.Text}}</textarea>
-<div class="form-hint">Format: see docs/workflows.md.</div></div>
-<button class="btn btn-primary">Save</button>
+<div class="form-hint"><code>name</code>, <code>project</code>, then one <code>[step NAME]</code> per step with <code>kind</code> = cell | agent | approval | snapshot | fork, <code>run</code>/<code>prompt</code>/<code>message</code>, optional <code>after</code>, <code>variant</code>, <code>timeout</code>, <code>artifacts</code>.</div></div>
+<button class="btn btn-primary">{{if .Data.New}}Create{{else}}Save{{end}}</button>
 </form></div></div>
 {{end}}
