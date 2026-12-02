@@ -53,3 +53,7 @@ The token also works as `Authorization: Bearer TOKEN` against the JSON API. The 
 
 - `docs/quickstart.md`: first run, config, projects
 - `docs/workflows.md`: the workflow file format
+
+## Licence
+
+LGPL-2.1-or-later. See `LICENSE`.
